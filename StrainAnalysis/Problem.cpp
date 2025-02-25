@@ -23,7 +23,11 @@ int main(int argc, char *argv[])
     SmartPtr<ParamStructure> paramStr = configFile ? ReadParamsFromConfigFileAndCommandLine<Params>()
                                              : ReadParamsFromCommandLine<Params>();
 
-    paramStr->setStringParameter(Params::prefix, paramStr->getStringParameter(Params::simprefix) + "_strain");
+    if(paramStr->getStringParameter(Params::prefix).empty())
+        paramStr->setStringParameter(Params::prefix, paramStr->getStringParameter(Params::simprefix) + "_strain");
+
+    if (hiperlife::VerboseRank()) std::cout << "SimPrefix: " << paramStr->getStringParameter(Params::simprefix) << std::endl;
+    if (hiperlife::VerboseRank()) std::cout << "Prefix:    " << paramStr->getStringParameter(Params::prefix) << std::endl;
 
     SaveParamsToConfigFile(paramStr, paramStr->getStringParameter(Params::prefix) + "_config.txt");
 
