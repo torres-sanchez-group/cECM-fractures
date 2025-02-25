@@ -15,5 +15,5 @@ add_executable(${exProblem} ${SRC_FILES} ${COMMON_SRC})
 target_link_libraries(${exProblem} hlCommonLib)
 target_link_libraries(${exProblem} ${hiperlife_LIBRARIES})
 
-install(TARGETS ${exProblem} DESTINATION ${CMAKE_INSTALL_PREFIX}/cECMFractures)
+install(TARGETS ${exProblem} DESTINATION ${CMAKE_INSTALL_PREFIX})
 
