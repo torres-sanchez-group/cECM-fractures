@@ -23,16 +23,7 @@ int main(int argc, char *argv[])
     SmartPtr<ParamStructure> paramStr = configFile ? ReadParamsFromConfigFileAndCommandLine<Params>()
                                              : ReadParamsFromCommandLine<Params>();
 
-    SmartPtr<ParamStructure> simParamStr = CreateParamStructure<SimParams>();
-    if (paramStr->getStringParameter(Params::mode) == "phase")
-        ReadParamsFromConfigFile<SimParams>(simParamStr, paramStr->getStringParameter(Params::simprefix) + "_config.txt");
-    else
-        ReadParamsFromConfigFile<SimParams>(simParamStr, paramStr->getStringParameter(Params::simprefix) + "_params.txt");
-
-    paramStr->setStringParameter(Params::bfs, simParamStr->getStringParameter(SimParams::bfs));
-    //assert(paramStr->getStringParameter(Params::simprefix) == simParamStr->getStringParameter(SimParams::prefix));
-    if (paramStr->getStringParameter(Params::prefix).empty())
-        paramStr->setStringParameter(Params::prefix, simParamStr->getStringParameter(SimParams::prefix) + "_stress");
+    paramStr->setStringParameter(Params::prefix, paramStr->getStringParameter(Params::simprefix) + "_strain");
 
     SaveParamsToConfigFile(paramStr, paramStr->getStringParameter(Params::prefix) + "_config.txt");
 
