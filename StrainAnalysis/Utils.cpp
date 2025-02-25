@@ -60,9 +60,10 @@ hiperlife::SmartPtr<hiperlife::DOFsHandler> LoadDofHandler(const std::string& fi
     SmartPtr<DOFsHandler> dofHand = Create<DOFsHandler>(mesh);
     dofHand->setNameTag("dofHandS");
     dofHand->setDOFs({"Ux", "Uy", "Uz", "d"});
-    dofHand->setNodeAuxF({"sigXX","sigXY","sigXZ","sigYY","sigYZ","sigZZ", "H", "I", "J", "w", "thickness",
-                          "strainRefXX", "strainRefXY", "strainRefXZ", "strainRefYY", "strainRefYZ", "strainRefZZ",
-                          "strainDefXX", "strainDefXY", "strainDefXZ", "strainDefYY", "strainDefYZ", "strainDefZZ"});
+    dofHand->setNodeAuxF({"J",
+                          "strain_ref_xx", "strain_ref_xy", "strain_ref_xz", "strain_ref_yy", "strain_ref_yz", "strain_ref_zz",
+                          "strain_def_xx", "strain_def_xy", "strain_def_xz", "strain_def_yy", "strain_def_yz", "strain_def_zz",
+                          "I", "thickness"});
     dofHand->Update();
 
     // Construct the balance map:
