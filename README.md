@@ -11,7 +11,7 @@ The main components presented here are:
 
 Most of the code included here is based on the hiperlife framework that can be found:
  - https://gitlab.com/hiperlife/hiperlife
- - https://zenodo.org/records/14917192
+ - https://zenodo.org/records/14927572
 
 
 ## Execution via Docker
