@@ -619,7 +619,10 @@ def plot_3D_steps(file_steps, vmin=0.0, vmax=1.0,
             quality=1.0, plotter=None):
     # if camera is a dict, convert to camera object
     if isinstance(camera, dict):
-        camera = vedo.camera_from_dict(camera)
+        try:
+            camera = vedo.camera_from_dict(camera)
+        except:
+            camera = cecm_camera_from_dict(camera)
 
     vedo.settings.screenshot_transparent_background = True
 
@@ -1166,3 +1169,94 @@ def plot_video_sim(file_evol, sim_fps=10, video_name=".temp_video", vspeed: floa
         if save_video_white:
             shutil.move(video_name + "_white.mov", folder_video + video_name + "_white.mov")
 
+
+import vtk
+import numpy as np
+def cecm_camera_from_dict(camera, modify_inplace=None) -> vtk.vtkCamera:
+    """
+    Generate a `vtkCamera` object from a python dictionary.
+
+    Parameters of the camera are:
+        - `position` or `pos` (3-tuple)
+        - `focal_point` (3-tuple)
+        - `viewup` (3-tuple)
+        - `distance` (float)
+        - `clipping_range` (2-tuple)
+        - `parallel_scale` (float)
+        - `thickness` (float)
+        - `view_angle` (float)
+        - `roll` (float)
+
+    Exaplanation of the parameters can be found in the
+    [vtkCamera documentation](https://vtk.org/doc/nightly/html/classvtkCamera.html).
+
+    Arguments:
+        camera: (dict)
+            a python dictionary containing camera parameters.
+        modify_inplace: (vtkCamera)
+            an existing `vtkCamera` object to modify in place.
+
+    Returns:
+        `vtki.vtkCamera`, a vtk camera setup that matches this state.
+    """
+    if modify_inplace:
+        vcam = modify_inplace
+    else:
+        vcam = vtk.vtkCamera()
+
+    camera = dict(camera)  # make a copy so input is not emptied by pop()
+
+    cm_pos         = camera.pop("position", camera.pop("pos", None))
+    cm_focal_point = camera.pop("focal_point", camera.pop("focalPoint", None))
+    cm_viewup      = camera.pop("viewup", None)
+    cm_distance    = camera.pop("distance", None)
+    cm_clipping_range = camera.pop("clipping_range", camera.pop("clippingRange", None))
+    cm_parallel_scale = camera.pop("parallel_scale", camera.pop("parallelScale", None))
+    cm_thickness   = camera.pop("thickness", None)
+    cm_view_angle  = camera.pop("view_angle", camera.pop("viewAngle", None))
+    cm_roll        = camera.pop("roll", None)
+
+    if len(camera.keys()) > 0:
+        vedo.logger.warning(f"in camera_from_dict, key(s) not recognized: {camera.keys()}")
+    if cm_pos is not None:            vcam.SetPosition(cm_pos)
+    if cm_focal_point is not None:    vcam.SetFocalPoint(cm_focal_point)
+    if cm_viewup is not None:         vcam.SetViewUp(cm_viewup)
+    if cm_distance is not None:       vcam.SetDistance(cm_distance)
+    if cm_clipping_range is not None: vcam.SetClippingRange(cm_clipping_range)
+    if cm_parallel_scale is not None: vcam.SetParallelScale(cm_parallel_scale)
+    if cm_thickness is not None:      vcam.SetThickness(cm_thickness)
+    if cm_view_angle is not None:     vcam.SetViewAngle(cm_view_angle)
+    if cm_roll is not None:           vcam.SetRoll(cm_roll)
+    return vcam
+
+def cecm_camera_to_dict(vtkcam) -> dict:
+    """
+    Convert a [vtkCamera](https://vtk.org/doc/nightly/html/classvtkCamera.html)
+    object into a python dictionary.
+
+    Parameters of the camera are:
+        - `position` (3-tuple)
+        - `focal_point` (3-tuple)
+        - `viewup` (3-tuple)
+        - `distance` (float)
+        - `clipping_range` (2-tuple)
+        - `parallel_scale` (float)
+        - `thickness` (float)
+        - `view_angle` (float)
+        - `roll` (float)
+
+    Arguments:
+        vtkcam: (vtkCamera)
+            a `vtkCamera` object to convert.
+    """
+    cam = dict()
+    cam["position"] = np.array(vtkcam.GetPosition())
+    cam["focal_point"] = np.array(vtkcam.GetFocalPoint())
+    cam["viewup"] = np.array(vtkcam.GetViewUp())
+    cam["distance"] = vtkcam.GetDistance()
+    cam["clipping_range"] = np.array(vtkcam.GetClippingRange())
+    cam["parallel_scale"] = vtkcam.GetParallelScale()
+    cam["thickness"] = vtkcam.GetThickness()
+    cam["view_angle"] = vtkcam.GetViewAngle()
+    cam["roll"] = vtkcam.GetRoll()
+    return cam

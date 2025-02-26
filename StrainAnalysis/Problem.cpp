@@ -27,7 +27,7 @@ int main(int argc, char *argv[])
         paramStr->setStringParameter(Params::prefix, paramStr->getStringParameter(Params::simprefix) + "_strain");
 
     if (hiperlife::VerboseRank()) std::cout << "SimPrefix: " << paramStr->getStringParameter(Params::simprefix) << std::endl;
-    if (hiperlife::VerboseRank()) std::cout << "Prefix:    " << paramStr->getStringParameter(Params::prefix) << std::endl;
+    if (hiperlife::VerboseRank()) std::cout << "Prefix: " << paramStr->getStringParameter(Params::prefix) << std::endl;
 
     SaveParamsToConfigFile(paramStr, paramStr->getStringParameter(Params::prefix) + "_config.txt");
 
@@ -75,7 +75,7 @@ int main(int argc, char *argv[])
     std::string filenameLoadSteps = paramStr->getStringParameter(Params::simprefix) + "_evolution.txt";
     std::ifstream fileLoadSteps;
 
-    std::string filenameOutStrain = paramStr->getStringParameter(Params::prefix) + "_evolution.txt";
+    std::string filenameOutStrain = paramStr->getStringParameter(Params::prefix) + "_time.txt";
     std::ofstream fileOutStrain;
 
     if (hiperlife::VerboseRank()){
@@ -101,30 +101,11 @@ int main(int argc, char *argv[])
                 + to_string(currentIndex);
         ComputeStrain(solutionFilename, dofHandDef, dofHandStrain, linSolverStrain);
 
-        if(VerboseRank()) {
-            std::string line;
-            while (std::getline(fileLoadSteps, line)) {
-                if (line.empty())
-                    continue;
-                if (line[0] == '#') {
-                    fileOutStrain << line << std::endl;
-                    continue;
-                }
+        if(VerboseRank())
+            fileOutStrain << currentIndex << " " << solutionFilename << ".vtm" << std::endl;
 
-                std::istringstream ss(line);
-                std::vector<std::string> tokens;
-                std::string token;
 
-                while (ss >> token)
-                    tokens.push_back(token);
 
-                std::cout << tokens[0] << std::endl;
-                if (std::stoi(tokens[0]) == currentIndex) {
-                    fileOutStrain << line << std::endl;
-                    break;
-                }
-            }
-        }
         hiperlife::timer::stop("ProcessFile");
         hiperlife::timer::output();
     }

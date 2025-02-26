@@ -22,7 +22,7 @@ if sys.argv[1] == 'plot':
         plotter.show(interactive=False)
         plotter.screenshot(case + os.sep + "cecm_fractures_last_step.png", scale=5.0)
     elif sys.argv[2] == 'strain':
-        label = "strain_" + case + os.sep + "cecm_fractures_evolution.txt"
+        label = "strain_" + case + os.sep + "cecm_strain_time.txt"
         step = Plotter.get_step_max_stress(label)
         plotter = Plotter.plot_3D_steps(label,  steps=[step], deformation="strain_def", camera=camera, colormap="plasma", vmin=1.0, vmax=2.2)
         plotter.show(interactive=False)
