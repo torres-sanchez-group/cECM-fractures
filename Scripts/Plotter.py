@@ -12,27 +12,20 @@ import vedo
 from zoneinfo import ZoneInfo
 
 def compute_eigenproblem(comp_mesh, deformation):
-    if deformation == "stress":
-        mat_xx = comp_mesh.pointdata["sigXX"]
-        mat_xy = comp_mesh.pointdata["sigXY"]
-        mat_xz = comp_mesh.pointdata["sigXZ"]
-        mat_yy = comp_mesh.pointdata["sigYY"]
-        mat_yz = comp_mesh.pointdata["sigYZ"]
-        mat_zz = comp_mesh.pointdata["sigZZ"]
-    elif deformation == "strain_ref" or deformation == "both":
-        mat_xx = comp_mesh.pointdata["strainRefXX"]
-        mat_xy = comp_mesh.pointdata["strainRefXY"]
-        mat_xz = comp_mesh.pointdata["strainRefXZ"]
-        mat_yy = comp_mesh.pointdata["strainRefYY"]
-        mat_yz = comp_mesh.pointdata["strainRefYZ"]
-        mat_zz = comp_mesh.pointdata["strainRefZZ"]
+    if deformation == "strain_ref" or deformation == "both":
+        mat_xx = comp_mesh.pointdata["strain_ref_xx"]
+        mat_xy = comp_mesh.pointdata["strain_ref_xy"]
+        mat_xz = comp_mesh.pointdata["strain_ref_xz"]
+        mat_yy = comp_mesh.pointdata["strain_ref_yy"]
+        mat_yz = comp_mesh.pointdata["strain_ref_yz"]
+        mat_zz = comp_mesh.pointdata["strain_ref_zz"]
     elif deformation == "strain_def":
-        mat_xx = comp_mesh.pointdata["strainDefXX"]
-        mat_xy = comp_mesh.pointdata["strainDefXY"]
-        mat_xz = comp_mesh.pointdata["strainDefXZ"]
-        mat_yy = comp_mesh.pointdata["strainDefYY"]
-        mat_yz = comp_mesh.pointdata["strainDefYZ"]
-        mat_zz = comp_mesh.pointdata["strainDefZZ"]
+        mat_xx = comp_mesh.pointdata["strain_def_xx"]
+        mat_xy = comp_mesh.pointdata["strain_def_xy"]
+        mat_xz = comp_mesh.pointdata["strain_def_xz"]
+        mat_yy = comp_mesh.pointdata["strain_def_yy"]
+        mat_yz = comp_mesh.pointdata["strain_def_yz"]
+        mat_zz = comp_mesh.pointdata["strain_def_zz"]
     elif deformation == "none":
         return None
     else:
@@ -117,10 +110,10 @@ def find_evolution_files_group(folder_path, filter_option=None, substr="", prefi
 def plot_stress_in_mesh(plotter, mesh, deformation, samplelen=0.08, larrow=10.0, warrow=0.08, harrow=0.15, carrow="black"):
     if "sigXX" not in mesh.pointdata.keys() and deformation == "stress":
         raise "Loaded mesh does not have stress computed: sigXX, sigYY, sigZZ, sigXY, sigXZ, sigYZ"
-    if "strainRefXX" not in mesh.pointdata.keys() and deformation == "strain_ref":
-        raise "Loaded mesh does not have strain computed: strainRefXX, strainRefYY, strainRefZZ, strainRefXY, strainRefXZ, strainRefYZ"
-    if "strainDefXX" not in mesh.pointdata.keys() and deformation == "strain_def":
-        raise "Loaded mesh does not have strain computed: strainDefXX, strainDefYY, strainDefZZ, strainDefXY, strainDefXZ, strainDefYZ"
+    if "strain_ref_xx" not in mesh.pointdata.keys() and deformation == "strain_ref":
+        raise "Loaded mesh does not have strain computed: strain_ref_XX, strain_ref_YY, strain_ref_ZZ, strain_ref_XY, strain_ref_XZ, strain_ref_YZ"
+    if "strain_def_xx" not in mesh.pointdata.keys() and deformation == "strain_def":
+        raise "Loaded mesh does not have strain computed: strain_def_XX, strain_def_YY, strain_def_ZZ, strain_def_XY, strain_def_XZ, strain_def_YZ"
 
     all_eigenvalues_a, all_eigenvalues_b, all_eigenvalues_c, \
         all_eigenvectors_a, all_eigenvectors_b, all_eigenvectors_c = compute_eigenproblem(mesh, deformation)
@@ -736,7 +729,7 @@ def get_step_max_stress(file_evol):
 
 
 import argparse
-def parse_stress_args():
+def parse_strain_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("-m", "--mode", type=str, default="video", help="show, video, max")
     parser.add_argument("-g", "--graphics", type=str, default="t1", help="t1 or t2")
@@ -746,6 +739,18 @@ def parse_stress_args():
     parser.add_argument("-d", "--deformation", type=str, default="strain_def", help="strain_def / strain_ref / both")
     parser.add_argument("-q", "--quality", type=float, default=5.0, help="quality")
     return parser.parse_args()
+
+def default_strain_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-m", "--mode", type=str, default="video", help="show, video, max")
+    parser.add_argument("-g", "--graphics", type=str, default="t1", help="t1 or t2")
+    parser.add_argument("-f", "--folder", type=str, default="/Users/dsantos/biocosas/data/cardiac-jelly/paper/data_strain/", help="folder")
+    parser.add_argument("-c", "--case", type=str, default="all", help="all, A30, B30, C30")
+    parser.add_argument("-s", "--speed-video", type=float, default=0.6, help="speed of the video")
+    parser.add_argument("-d", "--deformation", type=str, default="strain_def", help="strain_def / strain_ref / both")
+    parser.add_argument("-q", "--quality", type=float, default=5.0, help="quality")
+    return parser.parse_args(args=[])
+
 
 def process_stress_data(args, folder, cases):
     if args.graphics == 't0':

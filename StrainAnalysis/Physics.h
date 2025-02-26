@@ -33,13 +33,13 @@ struct Params
 
     HL_PARAMETER_LIST DefaultValues{
             {"prefix", ""},
-            {"mode", "phase", {"phase", "pressure", "timedata"}},
+            {"mode", "timedata", {"phase", "pressure", "timedata"}},
             {"bfs", "lin", {"ss", "lin", "quad"}},
             {"ext", "vtm", {"vtm", "vtk", "vtp"}},
             {"start", 0},
             {"interval", 1},
             {"end", -1},
-            {"zeroLead", false}
+            {"zeroLead", true}
     };
 };
 
