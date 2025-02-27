@@ -29,12 +29,12 @@ where user and password are the credentials to access the this repository.
 ### Running the Mechanical Fracture Model
 You can run the mechanical fracture model by running any of the following command:
 ```
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 30hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 36hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 42hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 48hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture amhc
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture tbx5a
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fracture 30hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fracture 36hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fracture 42hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fracture 48hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fracture amhc
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fracture tbx5a
 ```
 each of them runs the mechanical fracture model for a different stage/mutants. 
 The output will be saved in the current directory, on a folder indicated the specific stage/mutant.
