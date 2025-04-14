@@ -16,7 +16,7 @@ Most of the code included here is based on the hiperlife framework that can be f
 
 ## Execution via Docker
 
-The easiest way to run the code is by using the Docker image. Notice that for now, this option runs much slower than the native version but it can be executed in any OS.
+The easiest way to run the code is by using the Docker image. Notice that for now, this option runs much slower than the native version but it can be executed in any OS supported by Docker, including GNU/Linux, Windows and MacOS.
 
 To run the docker image you will need a working installation of Docker, one of the most commonly used is [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 Once you have that, you can download the docker image by running the following command: 
@@ -24,19 +24,20 @@ Once you have that, you can download the docker image by running the following c
 docker login registry.git.embl.de -u user -p password
 docker pull registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission
 ```
-where user and password are the credentials to access the this repository.
+where user and password are the same credentials used to access this repository.
 
 ### Running the Mechanical Fracture Model
 You can run the mechanical fracture model by running any of the following command:
 ```
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 30hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 36hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 42hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture 48hpf
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture amhc
-docker run -v $(pwd):/home/hl-user/output cecm-fractures:submission run fracture tbx5a
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 30hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 36hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 42hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 48hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures amhc
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures tbx5a
 ```
-each of them runs the mechanical fracture model for a different stage/mutants. 
+each of them runs the mechanical fracture model for a different stage/mutants.
+The simulation may take several hours to finish, depending on the stage/mutant and the computer specifications.
 The output will be saved in the current directory, on a folder indicated the specific stage/mutant.
 
 ### Running the Strain Analysis
@@ -57,6 +58,8 @@ The output will be saved in the current directory, on a folder indicated the spe
 
 If you want to run the code natively, you can compile it by following the instructions below.
 First you will need to download and compile the [hiperlife](https://gitlab.com/hiperlife/hiperlife) library, branch `release-5.0.0-alpha`.
+Also you will need to have a working version of MPI installed, for example [OpenMPI](https://www.open-mpi.org/), and [CMake](https://cmake.org/).
+Be aware that this is only available for GNU/Linux and MacOS systems. The application itself takes only few minutes to compile but hiperlife may take half hour or more to compile.
 
 ```bash  
 git clone https://git.embl.de/grp-torres-sanchez/cECM-fractures.git
@@ -70,26 +73,31 @@ make install
 This will produce two executables: 'hlMechanicalFractureModel' and 'hlStrainAnalysis'.
 The mechanical fracture model can be run by executing the following command:
 ```bash
-hlMechanicalFractureModel cf0.cfg
+mpirun -n X hlMechanicalFractureModel --timeFile=/path/to/embryo/geometry/file
 ```
-where `cf0.cfg` is the path to the configuration file.
-You can find an example of a configuration file in the folder `config`.
-A
-lternatively, you can further customize the simulation by passing the parameters directly to the command line, for example:
+where `X` are the number of processors you want to use to run the simulation.
+`/path/to/embryo/geometry/file` needs to be replaced with the actual path to the embryo geometry file you want to simulate.
+All of these files are included in the `embryo-geometries` folder of this repository. 
+You can choose the stage/mutant and the specific geometry.
+For example, to run the simulation for the 48hpf stage, you can run:
 ```bash
-hlMechanicalFractureModel cf0.cfg --key=value
+mpirun -n X hlMechanicalFractureModel --timeFile=embryo-geometries/48hpf/E/embryo_r40_time.txt
 ```
-you can find all the parameters running:
+
+Alternatively, you can further customize the simulation by passing the parameters directly to the command line, for example:
+```bash
+mpirun -n X hlMechanicalFractureModel --key=value --timeFile=embryo-geometries/48hpf/E/embryo_r40_time.txt
+```
+You can find all the parameters running:
 ```bash
 hlMechanicalFractureModel --help
 ```
-
 
 The analysis strain model can be run by executing the following command:
 ```bash
 hlStrainAnalysis --simprefix=simprefix --prefix=prefix
 ```
-where `prefix` is the prefix of the output files and `simprefix` is the prefix of the files to analyze, for example `"embryo-geometries/30hpf/A/embryo_r4"`.
+where `prefix` is the prefix of the output files and `simprefix` is the prefix of the files to analyze, for example `"embryo-geometries/30hpf/A/embryo_r40"`.
 
 ## Visualizing the Results
 
@@ -103,3 +111,6 @@ python cECMPlotter.py <plot|screenshot|video> <fractures|strain> case
 ```
 
 use plot to visualize a 3D interactive plot, screenshot to save a screenshot of the plot, and video to save a full video of the plot.
+
+## License
+See the [LICENSE](./LICENSE) file for details.
