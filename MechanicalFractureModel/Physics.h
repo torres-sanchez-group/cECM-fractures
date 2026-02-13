@@ -17,7 +17,6 @@ struct Params
         lambda,             // Damage dissipation
         lensh,              // Fracture sharpness, l in the paper
         kappa,              // Elastic energy release
-        viscosity,          // Viscosity coefficient, μ in the paper
         friction,           // Friction coefficient, ξ in the paper
         penaltyReheal,      // Penalty for rehealing, Kp in the paper
         beatingAmplitude,   // Normalization factor that can be applied to the amplitude of the beating
@@ -28,6 +27,7 @@ struct Params
         maxTime,            // Maximum simulation time
         time,               // Current simulation time
         deltaT,             // Time step
+        dLimitStopSim,      // Damage limit to stop the simulation (-1 means no limit)
     };
 
     enum IntParameters
@@ -56,19 +56,20 @@ struct Params
         {"lame1", 1.0},
         {"lame2", 1.0},
         {"lambda", 1.0},
-        {"lensh", 0.0447},
+        {"lensh", 0.05},
         {"kappa", 0.5},
-        {"viscosity", 1.0e-4},
+        {"viscosity", 0.0},
         {"friction", 50.0},
         {"penaltyReheal", 2.E3},
         {"beatingAmplitude", 1.0},
-        {"frequency", 2.2183},
-        {"criticalEnergy", 0.1568},
+        {"frequency", 2.5},
+        {"criticalEnergy", 0.16},
         {"penaltyShape", 1.e5},
         {"defMeshScale", 0.04},
         {"maxTime", 200.0},
         {"time", 0.0},
         {"deltaT", -1.0},
+        {"dLimitStopSim", -1.0},
         {"step", 0},
         {"outEvery", 10},
         {"solMaxIters", 10},

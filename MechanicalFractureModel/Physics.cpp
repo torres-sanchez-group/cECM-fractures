@@ -108,16 +108,6 @@ void MechanicalFractureModelElementFilling(hiperlife::FillStructure& fillStr)
     Ak(all, 3, all, range(0,2)) += outer(dg, jacR * lame1 * dI1 - 2.0 * jacR * lame1 / jac * djac + lame2 * 2.0 * (J-1) * djac);
 
 
-    /// Viscosity SM Eq. 9
-    const double viscosity = fillStr.getRealParameter(Params::viscosity);
-    tensor<double,2> rodt = metric - metric0;
-    tensor<double,2> rodt_C0C0 = imetric0 * rodt * imetric0;
-    rayleighian += jac0 * viscosity * damage0 * rodt(a,b) * rodt_C0C0(a,b);
-
-    Bk(all,range(0,2))(I,α) +=  jac0 * viscosity * damage0 * 2.0 * rodt_C0C0(a,b) * dmetric(I,α,a,b);
-    Ak(all,range(0,2),all,range(0,2))(I,α,K,β) +=  jac0 * viscosity * damage0 * 2.0 * (dmetric_C0C0(I,α,a,b) * dmetric(K,β,a,b) + rodt_C0C0(a,b) * ddmetric(I,α,K,β,a,b));
-
-
     /// Computing the target velocity
     tensor<double, 1> Vtarget(3);
     Vtarget(α) = nborAuxF(all, range(4,6))(I,α) * bfs(I);

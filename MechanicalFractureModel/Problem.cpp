@@ -167,6 +167,8 @@ int main(int argc, char *argv[])
         hiperlife::timer::start("postproc");
         if(nonLinearSolver->converged()) {
             dtLastConv = Δt;
+            double min_dmin = 100;
+            double min_d = 100;
             for(int i = 0; i < dofHand->mesh->loc_nPts(); i++) {
                 const double d = dofHand->nodeDOFs->getValue("d",i,IndexType::Local);
                 if (d < 0.0)
@@ -174,6 +176,18 @@ int main(int argc, char *argv[])
 
                 const double dmin = dofHand->nodeAuxF->getValue("dmin",i,IndexType::Local);
                 dofHand->nodeAuxF->setValue("dmin", i, IndexType::Local, min(d,dmin));
+                min_dmin = min(min_dmin, dmin);
+                min_d = min(min_d, d);
+            }
+
+            MPI_Allreduce(MPI_IN_PLACE, &min_dmin, 1, MPI_DOUBLE, MPI_MIN, dofHand->comm());
+            MPI_Allreduce(MPI_IN_PLACE, &min_d, 1, MPI_DOUBLE, MPI_MIN, dofHand->comm());
+            if (VerboseRank()) std::cout << "Minimum d: " << min_d << " (" << min_d << ")" << std::endl;
+            if (min_d < paramStr->getRealParameter(Params::dLimitStopSim)) {
+                if (VerboseRank()) std::cout << "Minimum d: " << min_d << " -> Stopping simulation." << std::endl;
+                outputTemporalEvolution(dofHand, hiperProbl, paramStr, step, time);
+                dofHand->printFileVtk(paramStr->getStringParameter(Params::prefix) + "_" + to_string(step),true, time,{},{});
+                break;
             }
 
             /// Save next time interpolation for debug
@@ -218,7 +232,9 @@ int main(int argc, char *argv[])
             hiperlife::timer::start("output");
             if (step % paramStr->getIntParameter(Params::outEvery) == 0) {
                 dofHand->printFileVtk(paramStr->getStringParameter(Params::prefix) + "_" + to_string(step),true, time,{},{});
-                if (!interpolationStr.is_null()) {
+                dofHand->printFileVtk(paramStr->getStringParameter(Params::prefix) + "_last",true, time,{},{});
+
+                if (!interpolationStr.is_null() and paramStr->getBoolParameter(Params::outputDebug)) {
                     interpolationStr->currDofh->printFileVtk(
                             paramStr->getStringParameter(Params::prefix) + "_ref_" + to_string(step), true, time, {},
                             {});
@@ -227,6 +243,7 @@ int main(int argc, char *argv[])
                 outputTemporalEvolution(dofHand, hiperProbl, paramStr, step, time);
             }
             hiperlife::timer::stop("output");
+            if (VerboseRank()) std::cout << "Las step time comp time: " << timer::getTime("time_loop") / static_cast<double>(step) << std::endl;
         }
         else
         {
