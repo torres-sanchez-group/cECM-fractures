@@ -95,7 +95,7 @@ int main(int argc, char *argv[])
 
         const auto currentIndex = std::stoi(file.substr(paramStr->getStringParameter(Params::simprefix).size() + 1,
                                              file.size() - paramStr->getStringParameter(Params::ext).size() - 1));
-        std::cout << file << " -> " << currentIndex << std::endl;
+        if (hiperlife::VerboseRank()) std::cout << file << " -> " << currentIndex << std::endl;
 
         const string solutionFilename = paramStr->getStringParameter(Params::prefix) + "_"\
                 + to_string(currentIndex);

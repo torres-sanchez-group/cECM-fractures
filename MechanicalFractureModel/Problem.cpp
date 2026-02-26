@@ -243,7 +243,8 @@ int main(int argc, char *argv[])
                 outputTemporalEvolution(dofHand, hiperProbl, paramStr, step, time);
             }
             hiperlife::timer::stop("output");
-            if (VerboseRank()) std::cout << "Las step time comp time: " << timer::getTime("time_loop") / static_cast<double>(step) << std::endl;
+            if (VerboseRank()) std::cout << "Last step time comp time: " << timer::getTime("time_loop") / static_cast<double>(step) << std::endl;
+            //timer::output();
         }
         else
         {

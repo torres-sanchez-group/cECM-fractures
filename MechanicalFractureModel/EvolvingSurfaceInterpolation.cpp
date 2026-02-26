@@ -404,7 +404,7 @@ void InterpolationStruct::CreateInitialDofh()
 
     LoadCurrentDofh();
 
-    currDofh->printFileVtk(paramStr->getStringParameter(Params::prefix) + "_"+ "projection_" + std::to_string(paramStr->getIntParameter(Params::step)), true);
+    //currDofh->printFileVtk(paramStr->getStringParameter(Params::prefix) + "_"+ "projection_" + std::to_string(paramStr->getIntParameter(Params::step)), true);
 }
 
 void InterpolationStruct::LoadCurrentDofh()
@@ -492,9 +492,11 @@ void PenaltyInterpolationGaussPoints::GetGaussPointAtCurrentTime()
         coordsAll_odd[i][2] = coordsAll[i * 3 + 2];
     }
 
+    hiperlife::timer::start("interpolation");
     auto interpDofh = _interpStruct->currDofh;
     xcppGaussPtList = interpDofh->mesh->closestPointProjection(coordsAll_odd);
     vtGaussVtList = interpDofh->interpolateDOFs(vector<int>({0, 1, 2}), coordsAll_odd);
+    hiperlife::timer::stop("interpolation");
 }
 
 void PenaltyInterpolationGaussPoints::outputSimGaussPtList(const std::string& file) const
