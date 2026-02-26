@@ -21,22 +21,28 @@ The easiest way to run the code is by using the Docker image. Notice that for no
 To run the docker image you will need a working installation of Docker, one of the most commonly used is [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 Once you have that, you can download the docker image by running the following command: 
 ```
-docker login registry.git.embl.de -u user -p password
-docker pull registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission
+docker login registry.git.embl.org -u user -p password
+docker pull registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2
 ```
 where user and password are the same credentials used to access this repository.
 
 ### Running the Mechanical Fracture Model
-You can run the mechanical fracture model by running any of the following command:
+The mechanical fracture model can be run by running any of the following command:
 ```
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 30hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 36hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 42hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures 48hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures amhc
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run fractures tbx5a
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 30hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 36hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 42hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 48hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures amhc
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures tbx5a
 ```
-each of them runs the mechanical fracture model for a different stage/mutants.
+each of them runs the mechanical fracture model for a different stage/mutants for the embryo shown in the main text of the paper.
+The other repetitions of the stages/mutants used in the supplementary material can be also run by adding the embryo tag.
+The possible values are E0,E1,E2,E3,E4. For example:
+```
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 48hpf E3
+```
+
 The simulation may take several hours to finish, depending on the stage/mutant and the computer specifications.
 The output will be saved in the current directory, on a folder indicated the specific stage/mutant.
 
@@ -44,12 +50,12 @@ The output will be saved in the current directory, on a folder indicated the spe
 
 The strain analysis can be run by any of the following command:
 ```
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run strain 30hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run strain 36hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run strain 42hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run strain 48hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run strain amhc
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.de/grp-torres-sanchez/cecm-fractures:submission run strain tbx5a
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 30hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 36hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 42hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 48hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain amhc
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain tbx5a
 ```
 each of them runs the strain analysis for a different stage/mutants.
 The output will be saved in the current directory, on a folder indicated the specific stage/mutant.
@@ -62,7 +68,7 @@ Also you will need to have a working version of MPI installed, for example [Open
 Be aware that this is only available for GNU/Linux and MacOS systems. The application itself takes only few minutes to compile but hiperlife may take half hour or more to compile.
 
 ```bash  
-git clone https://git.embl.de/grp-torres-sanchez/cECM-fractures.git
+git clone https://git.embl.org/grp-torres-sanchez/cECM-fractures.git
 cd cECM-fractures
 mkdir -p build
 cd build
