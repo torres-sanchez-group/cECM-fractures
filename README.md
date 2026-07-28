@@ -22,10 +22,10 @@ The easiest way to run the code is by using the Docker image. Notice that for no
 To run the docker image you will need a working installation of Docker, one of the most commonly used is [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 Once you have that, you can download the docker image by running the following command: 
 ```
-docker login registry.git.embl.org -u user -p password
+docker login registry.git.embl.org -u ext-cecmfractures2025-reviewers -p glpat-NjUezy4f0cwR7oDBrNlHWW86MQp1OjJ0agk.01.0z18j9vb9
 docker pull registry.git.embl.org/grp-torres-sanchez/cecm-fractures
 ```
-where user and password are the same credentials used to access this repository.
+Notice that the -p option is not the user account password, but an access token.
 
 This pulls the `latest` image. The version used in the paper is `submission-v3`, which can be
 pulled explicitly by appending the tag to the image name
