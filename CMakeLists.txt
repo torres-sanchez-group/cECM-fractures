@@ -51,3 +51,5 @@ add_subdirectory(Common)
 include_directories(${CMAKE_CURRENT_LIST_DIR}/Common)
 add_subdirectory(MechanicalFractureModel)
 add_subdirectory(StrainAnalysis)
+add_subdirectory(HyperelasticRingInstabilities)
+

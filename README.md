@@ -7,6 +7,7 @@ This is a companion code for the article "**_Mechanical fracturing of the extrac
 The main components presented here are:
  - **Mechanical Fracture Model**: It implements a finite element program to simulate the mechanical fracture of the cECM.
  - **Strain Analysis**: It contains the code used to analyze the strain in the myocardium during a heartbeat using the reconstructed shapes.
+ - **Hyperelastic Ring Instabilities**: It implements the idealized annulus models used to characterize the compression, necking and fracture instabilities of a hyperelastic ring.
  - **embryo-geometries**: It contains the geometries of the embryonic hearts used in the simulations/analysis.
 
 Most of the code included here is based on the hiperlife framework that can be found:
@@ -22,43 +23,79 @@ To run the docker image you will need a working installation of Docker, one of t
 Once you have that, you can download the docker image by running the following command: 
 ```
 docker login registry.git.embl.org -u user -p password
-docker pull registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2
+docker pull registry.git.embl.org/grp-torres-sanchez/cecm-fractures
 ```
 where user and password are the same credentials used to access this repository.
 
 ### Running the Mechanical Fracture Model
 The mechanical fracture model can be run by running any of the following command:
 ```
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 30hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 36hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 42hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 48hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures amhc
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures tbx5a
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 30hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 36hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 42hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures amhc
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures tbx5a
 ```
 each of them runs the mechanical fracture model for a different stage/mutants for the embryo shown in the main text of the paper.
 The other repetitions of the stages/mutants used in the supplementary material can be also run by adding the embryo tag.
 The possible values are E0,E1,E2,E3,E4. For example:
 ```
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run fractures 48hpf E3
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf E3
 ```
 
 The simulation may take several hours to finish, depending on the stage/mutant and the computer specifications.
 The output will be saved in the current directory, on a folder indicated the specific stage/mutant.
 
+Any solver parameter can be overridden on the command line, and appending `--help` lists every
+parameter with its default value:
+```
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf --deltaT=1e-4
+docker run registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf --help
+```
+
 ### Running the Strain Analysis
 
 The strain analysis can be run by any of the following command:
 ```
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 30hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 36hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 42hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain 48hpf
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain amhc
-docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v2 run strain tbx5a
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain 30hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain 36hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain 42hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain 48hpf
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain amhc
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain tbx5a
 ```
 each of them runs the strain analysis for a different stage/mutants.
 The output will be saved in the current directory, on a folder indicated the specific stage/mutant.
+
+As above, any solver parameter can be overridden on the command line, and appending `--help` lists
+every parameter with its default value:
+```
+docker run registry.git.embl.org/grp-torres-sanchez/cecm-fractures run strain 48hpf --help
+```
+
+### Running the Ring Instability Models
+
+These are idealized annulus simulations that build their own mesh, so they are independent of the
+embryo geometries and take no stage/mutant argument. The case selects which instability to simulate:
+```
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run ring compression
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run ring necking
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run ring fracture
+```
+The output will be saved in the current directory, on a folder named after the case
+(`ring_compression`, `ring_necking`, `ring_fracture`).
+
+Any solver parameter can be overridden on the command line, for example to change the material
+model or the ring thickness:
+```
+docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run ring necking --materialModel=Ogden --thickness=0.35
+```
+To list every parameter with its default value, append `--help` to any case:
+```
+docker run registry.git.embl.org/grp-torres-sanchez/cecm-fractures run ring necking --help
+```
+The model itself is described in [HyperelasticRingInstabilities/docs/modelling.md](HyperelasticRingInstabilities/docs/modelling.md).
 
 ## Manual compilation
 
@@ -76,7 +113,9 @@ cmake -DHL_BASE_PATH=/path/to/hiperlife/install -DCMAKE_INSTALL_PREFIX=/path/whe
 make install
 ```
 
-This will produce two executables: 'hlMechanicalFractureModel' and 'hlStrainAnalysis'.
+This will produce five executables: 'hlMechanicalFractureModel', 'hlStrainAnalysis' and, for the ring
+instability models, 'hlHyperelasticRingInstabilitiesCompression', 'hlHyperelasticRingInstabilitiesNecking'
+and 'hlHyperelasticRingInstabilitiesFracture'.
 The mechanical fracture model can be run by executing the following command:
 ```bash
 mpirun -n X hlMechanicalFractureModel --timeFile=/path/to/embryo/geometry/file
@@ -104,6 +143,12 @@ The analysis strain model can be run by executing the following command:
 hlStrainAnalysis --simprefix=simprefix --prefix=prefix
 ```
 where `prefix` is the prefix of the output files and `simprefix` is the prefix of the files to analyze, for example `"embryo-geometries/30hpf/A/embryo_r40"`.
+
+The ring instability models need no geometry file, since they generate their own annulus mesh:
+```bash
+mpirun -n X hlHyperelasticRingInstabilitiesNecking --materialModel=Ogden --thickness=0.35
+```
+As above, `--help` lists all the available parameters and their defaults.
 
 ## Visualizing the Results
 
