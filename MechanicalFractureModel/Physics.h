@@ -76,7 +76,7 @@ struct Params
         {"prefix", "cecm_fractures"},
         {"loadMesh", ""},
         {"timeFile", ""},
-        {"bcsd", "free", {"free", "healthy"}},
+        {"bcsD", "free", {"free", "healthy"}},
         {"reload", ""},
         {"outputDebug", false},
     };

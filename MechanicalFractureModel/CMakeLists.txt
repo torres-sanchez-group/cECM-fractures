@@ -1,7 +1,3 @@
-#------------------------------------------------------------
-# CMakeLists for SlenderModelCylCoords
-#------------------------------------------------------------
-
 get_filename_component(CURRENT_APP ${CMAKE_CURRENT_LIST_DIR} NAME)
 message(STATUS "Configuring ${CURRENT_APP} ")
 
