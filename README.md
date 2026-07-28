@@ -27,6 +27,10 @@ docker pull registry.git.embl.org/grp-torres-sanchez/cecm-fractures
 ```
 where user and password are the same credentials used to access this repository.
 
+This pulls the `latest` image. The version used in the paper is `submission-v3`, which can be
+pulled explicitly by appending the tag to the image name
+(`registry.git.embl.org/grp-torres-sanchez/cecm-fractures:submission-v3`).
+
 ### Running the Mechanical Fracture Model
 The mechanical fracture model can be run by running any of the following command:
 ```
