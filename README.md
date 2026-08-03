@@ -2,7 +2,7 @@
 
 ## Summary
 
-This is a companion code for the article "**_Mechanical fracturing of the extracellular matrix patterns the vertebrate heart"_**
+This is a companion code for the article **_"Mechanical fracture of the extracellular matrix patterns the myocardial wall"_**
 
 The main components presented here are:
  - **Mechanical Fracture Model**: It implements a finite element program to simulate the mechanical fracture of the cECM.
@@ -56,6 +56,12 @@ parameter with its default value:
 ```
 docker run -v $(pwd):/home/hl-user/output registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf --deltaT=1e-4
 docker run registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf --help
+```
+
+If the execution complains about the number of slots available in the system, you can add the
+option `-e CECM_NP=N` to run with a specific number of cores:
+```
+docker run --rm -e CECM_NP=4 -v "${PWD}:/home/hl-user/output" registry.git.embl.org/grp-torres-sanchez/cecm-fractures run fractures 48hpf
 ```
 
 ### Running the Strain Analysis
