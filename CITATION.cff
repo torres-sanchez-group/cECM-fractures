@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the article in preferred-citation.
+type: software
+title: "cECM-fractures: companion code of Mechanical fractures in the extracellular matrix pattern the vertebrate heart"
+abstract: >-
+  Finite element models of the mechanical fracture of the cardiac extracellular matrix, strain analysis of the
+  myocardium during a heartbeat, and idealized annulus models of the instabilities of a hyperelastic ring, built on
+  the hiperlife framework, together with the embryonic heart geometries used in the simulations.
+authors:
+  - family-names: Santos-Oliván
+    given-names: Daniel
+    affiliation: "EMBL Barcelona; Barcelona Collaboratorium for Modelling and Predictive Biology"
+  - family-names: Torres-Sánchez
+    given-names: Alejandro
+    affiliation: "EMBL Barcelona; Barcelona Collaboratorium for Modelling and Predictive Biology"
+doi: 10.5281/zenodo.14931614
+repository-code: "https://github.com/torres-sanchez-group/cECM-fractures"
+license: GPL-3.0-or-later
+keywords:
+  - extracellular matrix
+  - cardiac jelly
+  - fracture mechanics
+  - phase field
+  - finite element method
+  - heart development
+references:
+  - type: software
+    title: hiperlife
+    version: 5.0.0
+    doi: 10.5281/zenodo.25087860
+    url: "https://gitlab.com/hiperlife/hiperlife"
+    authors:
+      - family-names: Santos-Oliván
+        given-names: Daniel
+      - family-names: Torres-Sánchez
+        given-names: Alejandro
+      - family-names: Vilanova
+        given-names: Guillermo
+preferred-citation:
+  type: article
+  title: "Mechanical fractures in the extracellular matrix pattern the vertebrate heart"
+  journal: Nature
+  authors:
+    - family-names: Chan Jin Jie
+      given-names: Christopher
+    - family-names: Santos-Oliván
+      given-names: Daniel
+    - family-names: Ramel
+      given-names: Marie-Christine
+    - family-names: Sánchez-Posada
+      given-names: Juliana
+    - family-names: Hounsome
+      given-names: Jennifer
+    - family-names: Bleach
+      given-names: Molly
+    - family-names: Andrews
+      given-names: Toby G. R.
+    - family-names: Paizakis
+      given-names: Priscilla
+    - family-names: Collinson
+      given-names: Lucy
+    - family-names: Noël
+      given-names: Emily S.
+    - family-names: Torres-Sánchez
+      given-names: Alejandro
+    - family-names: Priya
+      given-names: Rashmi
