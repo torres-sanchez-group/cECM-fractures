@@ -265,33 +265,26 @@ camCtbx5a_r0 = dict(
     clipping_range=(132.154, 429.256),
 )
 
+# Keys are the <case> of cECMPlotter.py ("<stage>_<embryo>"). Variable names keep the embryo letters
+# used before the renaming to E0-E4; embryos without a stored camera use the default one.
 cameras = {
-    "30hpf" : camA30_r0,
-    "30hpfA" : camA30_r0,
-    "30hpfB" : camB30_r0,
-    "30hpfC" : camC30_r0,
-    "30hpfD" : camD30_r0,
-    "30hpfE" : camE30_r0,
-    "36hpf" : camB36_r0,
-    "36hpfA" : camA36_r0,
-    "36hpfB" : camB36_r0,
-    "36hpfE" : camE36_r0,
-    "42hpf" : camD42_r0,
-    "42hpfA" : camA42_r0,
-    "42hpfC" : camC42_r0,
-    "42hpfD" : camD42_r0,
-    "48hpf" : camE48_r0,
-    "48hpfA" : camA48_r0,
-    "48hpfB" : camB48_r0,
-    "48hpfE" : camE48_r0,
-    "amhc" : camBamhc_r0,
-    "amhcA" : camAamhc_r0,
-    "amhcB" : camBamhc_r0,
-    "amhcC" : camCamhc_r0,
-    "tbx5a" : camAtbx5a_r0,
-    "tbx5aA" : camAtbx5a_r0,
-    "tbx5aB" : camBtbx5a_r0,
-    "tbx5aC" : camCtbx5a_r0
+    "30hpf_E0" : camA30_r0,
+    "30hpf_E1" : camB30_r0,
+    "36hpf_E0" : camB36_r0,
+    "36hpf_E1" : camA36_r0,
+    "36hpf_E2" : camE36_r0,
+    "42hpf_E0" : camD42_r0,
+    "42hpf_E1" : camA42_r0,
+    "42hpf_E2" : camC42_r0,
+    "48hpf_E0" : camE48_r0,
+    "48hpf_E1" : camA48_r0,
+    "48hpf_E2" : camB48_r0,
+    "amhc_E0" : camBamhc_r0,
+    "amhc_E1" : camAamhc_r0,
+    "amhc_E2" : camCamhc_r0,
+    "tbx5a_E0" : camAtbx5a_r0,
+    "tbx5a_E1" : camBtbx5a_r0,
+    "tbx5a_E2" : camCtbx5a_r0,
 }
 
 def get_camera(case):
